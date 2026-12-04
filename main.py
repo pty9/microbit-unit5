@@ -19,15 +19,14 @@ def on_forever():
     right = TinkerBott.tracking(TinkerBott.MbPins.RIGHT)
     if left >= in_air and right >= in_air:
         TinkerBott.stopcar()
-        return
     if left >= threshold:
         last_side = 1
         lost_timer = 0
-        TinkerBott.motors(1, 55)
+        TinkerBott.motors(5, 55)
     if right >= threshold:
         last_side = 2
         lost_timer = 0
-        TinkerBott.motors(55, 1)
+        TinkerBott.motors(55, 5)
     if left < threshold and right < threshold:
         lost_timer += 1
         if lost_timer < forward_time:

@@ -10,8 +10,8 @@ let left = 0
 let last_side = 0
 last_side = 0
 let in_air = 1000
-let threshold = 500
-let forward_time = 15
+let threshold = 300
+let forward_time = 25
 basic.showString("Go!")
 basic.forever(function () {
     left = TinkerBott.tracking(TinkerBott.MbPins.Left)
@@ -22,12 +22,12 @@ basic.forever(function () {
     if (left >= threshold) {
         last_side = 1
         lost_timer = 0
-        TinkerBott.motors(1, 55)
+        TinkerBott.motors(5, 55)
     }
     if (right >= threshold) {
         last_side = 2
         lost_timer = 0
-        TinkerBott.motors(55, 1)
+        TinkerBott.motors(55, 5)
     }
     if (left < threshold && right < threshold) {
         lost_timer += 1
